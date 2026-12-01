@@ -9,7 +9,7 @@ request. For changes to the tool itself, see the [LLVM project](https://github.c
 
 ```bash
 git clone https://github.com/cpp-linter/clang-apply-replacements-wheel.git
-cd clang-apply-replacements
+cd clang-apply-replacements-wheel
 python -m pip install --group dev   # pip 25.1 or later
 pre-commit install
 ```
