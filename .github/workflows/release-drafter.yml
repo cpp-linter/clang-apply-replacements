@@ -1,0 +1,33 @@
+name: Release Drafter
+
+on:
+  push:
+    branches:
+      - "main"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  draft-release:
+    permissions:
+      # write permission is required to create a github release
+      contents: write
+      pull-requests: read
+    uses: cpp-linter/.github/.github/workflows/release-drafter.yml@claude/project-thread-9eq513
+    with:
+      # The release version is the LLVM version in llvm_version.txt,
+      # not one calculated from the PR titles.
+      version-file: llvm_version.txt
+      header-command: |
+        llvm=$(echo "$VERSION" | cut -d. -f1-3)
+        tag=$(python3 -c "import json, sys; print(json.load(open('sources.json'))['versions'][sys.argv[1]]['tag'])" "$llvm")
+        cat <<NOTES
+        Python wheels of \`clang-apply-replacements\` from [LLVM $llvm](https://github.com/llvm/llvm-project/releases/tag/llvmorg-$llvm), repackaged unchanged from the [static binaries release $tag](https://github.com/cpp-linter/clang-tools-static-binaries/releases/tag/$tag).
+
+        \`\`\`bash
+        pip install clang-apply-replacements==$VERSION
+        \`\`\`
+
+        The wheels are on [PyPI](https://pypi.org/project/clang-apply-replacements/$VERSION/) and attached below.
+        NOTES
