@@ -40,7 +40,7 @@ jobs:
       contents: write # attach the files to the release
       id-token: write # build provenance attestations
       attestations: write
-    uses: cpp-linter/.github/.github/workflows/wheel-release.yml@claude/project-thread-9eq513
+    uses: cpp-linter/.github/.github/workflows/wheel-release.yml@main
     with:
       version: ${{ needs.test.outputs.versions }}
 

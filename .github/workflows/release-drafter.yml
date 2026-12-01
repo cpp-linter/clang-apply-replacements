@@ -14,7 +14,7 @@ jobs:
       # write permission is required to create a github release
       contents: write
       pull-requests: read
-    uses: cpp-linter/.github/.github/workflows/release-drafter.yml@claude/project-thread-9eq513
+    uses: cpp-linter/.github/.github/workflows/release-drafter.yml@main
     with:
       # The release version is the LLVM version in llvm_version.txt,
       # not one calculated from the PR titles.
