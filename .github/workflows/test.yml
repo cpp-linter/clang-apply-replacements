@@ -35,7 +35,7 @@ jobs:
   wheels:
     permissions:
       contents: read
-    uses: cpp-linter/.github/.github/workflows/binary-wheels.yml@claude/project-thread-9eq513
+    uses: cpp-linter/.github/.github/workflows/binary-wheels.yml@main
     with:
       package: clang-apply-replacements
       version-file: llvm_version.txt
