@@ -1,61 +1,47 @@
 [build-system]
-requires = ["scikit-build-core"]
-build-backend = "scikit_build_core.build"
+requires = ["hatchling>=1.27", "hatch-prebuilt>=0.2,<1"]
+build-backend = "hatchling.build"
 
 [project]
 name = "clang-apply-replacements"
-dynamic = ["version"]
-authors = [{name = "Xianpeng Shen", email = "xianpeng.shen@gmail.com"}]
-license = { text = "Apache 2.0" }
-description = "Clang-apply-replacements is an LLVM-based tool for applying clang-tidy fix-it replacements"
+description = "clang-apply-replacements, the LLVM tool that applies the fixes clang-tidy exports, packaged as Python wheels"
 readme = "README.md"
+license = "Apache-2.0 WITH LLVM-exception"
+# Staged from the static binaries release by hatch_build.py during the build.
+license-files = ["upstream/LICENSE.TXT"]
+authors = [{ name = "The LLVM project" }]
+maintainers = [{ name = "Xianpeng Shen", email = "xianpeng.shen@gmail.com" }]
+keywords = ["llvm", "clang", "clang-tidy", "clang-apply-replacements", "fix-it", "c", "c++"]
 classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
     "Programming Language :: C",
     "Programming Language :: C++",
-    "Operating System :: OS Independent",
-    "License :: OSI Approved :: Apache Software License",
-    "Intended Audience :: Developers",
     "Topic :: Software Development :: Quality Assurance",
 ]
-
-[tool.scikit-build.metadata.version]
-provider = "scikit_build_core.metadata.regex"
-regex = '^(?P<value>\d+\.\d+\.\d+(\.[1-9]\d*)?)'
-input = "clang-apply-replacements_version.txt"
-
-[dependency-groups]
-test = ["pytest"]
+# The version is the LLVM version, from llvm_version.txt (see hatch_build.py).
+dynamic = ["version"]
 
 [project.urls]
-Clang = "https://clang.llvm.org/"
 Documentation = "https://clang.llvm.org/extra/clang-tidy/"
-Download = "https://github.com/llvm/llvm-project/releases"
-Source = "https://github.com/cpp-linter/clang-apply-replacements"
+Binaries = "https://github.com/cpp-linter/clang-tools-static-binaries"
+Source = "https://github.com/cpp-linter/clang-apply-replacements-wheel"
+Issues = "https://github.com/cpp-linter/clang-apply-replacements-wheel/issues"
 
-[project.scripts]
-"clang-apply-replacements" = "clang_apply_replacements:clang_apply_replacements"
+[dependency-groups]
+build = ["build", "hatch-prebuilt>=0.2,<1"]
+dev = [{ include-group = "build" }, "pre-commit"]
 
-[tool.scikit-build]
-wheel.packages = ["clang_apply_replacements"]
-wheel.py-api = "py2.py3"
-cmake.version = ">=3.16.0"
-ninja.version = ">=1.10.0"
-build.verbose = true
-logging.level = "DEBUG"
+# hatch_build.py (with hatch-prebuilt) sets the version, downloads and
+# checks the binary (metadata hook), then puts it into the wheel (build hook).
+[tool.hatch.metadata.hooks.custom]
 
-[tool.cibuildwheel]
-# Super-verbose output for debugging purpose
-build-verbosity = 3
-# CMAKE_GENERATOR is respected by scikit-build-core to use Ninja on all platforms.
-# PIP_RETRIES: pip's default of 5 retries gives up after about 8 seconds, which
-# is too short for a brief DNS outage inside the build container; 10 retries
-# keep trying for several minutes before failing the build.
-environment = { CMAKE_GENERATOR = "Ninja", PIP_RETRIES = "10" }
+[tool.hatch.build.targets.wheel]
+# Only the files added by the build hook, plus the license file.
+bypass-selection = true
+core-metadata-version = "2.4"
 
-# Testing commands for our wheels
-before-test = [
-    "git config --global user.name Name",
-    "git config --global user.email foo@bar.com"
-]
-test-requires = ["pytest", "pytest-git"]
-test-command = "pytest {package}/test"
+[tool.hatch.build.targets.wheel.hooks.custom]
