@@ -1,10 +1,9 @@
 name: Test
 
 # Build the wheels from the static binaries, then install and test them on
-# every supported platform. The steps are shared with the other binary wheel
-# repositories in cpp-linter/.github; this file only says what is specific to
-# clang-apply-replacements. publish.yml calls this workflow before it uploads
-# anything.
+# every supported platform, with binary-wheels.yml in cpp-linter/wheels; the
+# recipe in pyproject.toml tells it the rest. publish.yml calls this workflow
+# before it uploads anything.
 
 on:
   push:
@@ -35,17 +34,6 @@ jobs:
   wheels:
     permissions:
       contents: read
-    uses: cpp-linter/.github/.github/workflows/binary-wheels.yml@main
+    uses: cpp-linter/wheels/.github/workflows/binary-wheels.yml@main
     with:
-      package: clang-apply-replacements
-      version-file: llvm_version.txt
       versions: ${{ inputs.versions }}
-      version-variable: LLVM_VERSION
-      platform-variable: LLVM_PLATFORM
-      uv-targets: >-
-        x86_64-manylinux_2_17 aarch64-manylinux_2_17
-        x86_64-unknown-linux-musl aarch64-unknown-linux-musl
-        x86_64-apple-darwin aarch64-apple-darwin
-        x86_64-pc-windows-msvc aarch64-pc-windows-msvc
-      # The x86_64 macOS binaries declare macOS 15.
-      macosx-deployment-target: "15.0"

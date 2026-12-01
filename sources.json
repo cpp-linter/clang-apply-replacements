@@ -1,5 +1,5 @@
 {
-  "comment": "SHA-512 of the files packaged from the cpp-linter/clang-tools-static-binaries releases, from its index.json. Written by `python hatch_build.py update`.",
+  "comment": "SHA-512 of the files packaged from the cpp-linter/clang-tools-static-binaries releases, from its index.json. Written by `python -m hatch_prebuilt update`.",
   "tools": [
     "clang-apply-replacements"
   ],

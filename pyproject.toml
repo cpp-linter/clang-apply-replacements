@@ -1,5 +1,5 @@
 [build-system]
-requires = ["hatchling>=1.27", "hatch-prebuilt>=0.2,<1"]
+requires = ["hatchling>=1.27", "hatch-prebuilt>=0.3,<1"]
 build-backend = "hatchling.build"
 
 [project]
@@ -7,7 +7,7 @@ name = "clang-apply-replacements"
 description = "clang-apply-replacements, the LLVM tool that applies the fixes clang-tidy exports, packaged as Python wheels"
 readme = "README.md"
 license = "Apache-2.0 WITH LLVM-exception"
-# Staged from the static binaries release by hatch_build.py during the build.
+# Staged from the static binaries release by hatch-prebuilt during the build.
 license-files = ["upstream/LICENSE.TXT"]
 authors = [{ name = "The LLVM project" }]
 maintainers = [{ name = "Xianpeng Shen", email = "xianpeng.shen@gmail.com" }]
@@ -22,7 +22,7 @@ classifiers = [
     "Programming Language :: C++",
     "Topic :: Software Development :: Quality Assurance",
 ]
-# The version is the LLVM version, from llvm_version.txt (see hatch_build.py).
+# The version is the LLVM version, from llvm_version.txt (or LLVM_VERSION).
 dynamic = ["version"]
 
 [project.urls]
@@ -32,16 +32,19 @@ Source = "https://github.com/cpp-linter/clang-apply-replacements-wheel"
 Issues = "https://github.com/cpp-linter/clang-apply-replacements-wheel/issues"
 
 [dependency-groups]
-build = ["build", "hatch-prebuilt>=0.2,<1"]
+build = ["build", "hatch-prebuilt>=0.3,<1"]
 dev = [{ include-group = "build" }, "pre-commit"]
 
-# hatch_build.py (with hatch-prebuilt) sets the version, downloads and
-# checks the binary (metadata hook), then puts it into the wheel (build hook).
-[tool.hatch.metadata.hooks.custom]
+# hatch-prebuilt sets the version, downloads the binary and checks it against
+# sources.json (metadata hook), then puts it into the wheel (build hook).
+# `python -m hatch_prebuilt update` pins new releases.
+[tool.hatch.metadata.hooks.prebuilt]
+recipe = "static-binaries"
+tools = ["clang-apply-replacements"]
 
 [tool.hatch.build.targets.wheel]
 # Only the files added by the build hook, plus the license file.
 bypass-selection = true
 core-metadata-version = "2.4"
 
-[tool.hatch.build.targets.wheel.hooks.custom]
+[tool.hatch.build.targets.wheel.hooks.prebuilt]
