@@ -1,7 +1,8 @@
 name: Upload Python Package
 
-# Publishing the GitHub release drafted by Release Drafter uploads the wheels
-# of that version to PyPI. Running this workflow by hand on main uploads the
+# Publishing the GitHub release of a version uploads its wheels to PyPI. The
+# cpp-linter-publisher App publishes it when a new llvm_version.txt reaches
+# main (automation.yml); without the App, publish the release draft by hand. Running this workflow by hand on main uploads the
 # wheels of the versions it is given (default: llvm_version.txt) to TestPyPI,
 # or to PyPI with "pypi" checked: that is how the wheels of older LLVM
 # versions in sources.json are published. Both run the full test workflow
@@ -40,7 +41,7 @@ jobs:
       contents: write # attach the files to the release
       id-token: write # build provenance attestations
       attestations: write
-    uses: cpp-linter/.github/.github/workflows/wheel-release.yml@main
+    uses: cpp-linter/wheels/.github/workflows/wheel-release.yml@main
     with:
       version: ${{ needs.test.outputs.versions }}
 
