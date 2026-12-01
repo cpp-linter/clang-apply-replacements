@@ -1,7 +1,7 @@
 # clang-apply-replacements
 
 [![PyPI](https://img.shields.io/pypi/v/clang-apply-replacements?labelColor=454a63&color=007ec6)](https://pypi.org/project/clang-apply-replacements/)
-[![ci](https://img.shields.io/github/actions/workflow/status/cpp-linter/clang-apply-replacements/test.yml?branch=main&label=ci&labelColor=454a63)](https://github.com/cpp-linter/clang-apply-replacements/actions/workflows/test.yml)
+[![ci](https://img.shields.io/github/actions/workflow/status/cpp-linter/clang-apply-replacements-wheel/test.yml?branch=main&label=ci&labelColor=454a63)](https://github.com/cpp-linter/clang-apply-replacements-wheel/actions/workflows/test.yml)
 [![part of cpp-linter](https://img.shields.io/badge/part%20of-cpp--linter-ffc20a?labelColor=454a63)](https://cpp-linter.github.io/)
 
 `clang-apply-replacements`, the LLVM tool that applies the fixes `clang-tidy` exports (YAML files)
@@ -80,14 +80,14 @@ This is not an official LLVM project, so report problems with the tool itself
 
 ## Contributing
 
-See the [contributing guide](https://github.com/cpp-linter/clang-apply-replacements/blob/main/CONTRIBUTING.md)
-and [open an issue](https://github.com/cpp-linter/clang-apply-replacements/issues) for packaging bugs
+See the [contributing guide](https://github.com/cpp-linter/clang-apply-replacements-wheel/blob/main/CONTRIBUTING.md)
+and [open an issue](https://github.com/cpp-linter/clang-apply-replacements-wheel/issues) for packaging bugs
 and feature requests.
 
 ## License
 
 The build scripts and workflows in this repository are released under the
-[Apache License 2.0](https://github.com/cpp-linter/clang-apply-replacements/blob/main/LICENSE.md).
+[Apache License 2.0](https://github.com/cpp-linter/clang-apply-replacements-wheel/blob/main/LICENSE.md).
 LLVM, and so the wheels, are under the
 [Apache License 2.0 with LLVM Exceptions](https://llvm.org/LICENSE.txt); the wheels carry its
 license file.

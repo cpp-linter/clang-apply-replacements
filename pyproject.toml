@@ -28,8 +28,8 @@ dynamic = ["version"]
 [project.urls]
 Documentation = "https://clang.llvm.org/extra/clang-tidy/"
 Binaries = "https://github.com/cpp-linter/clang-tools-static-binaries"
-Source = "https://github.com/cpp-linter/clang-apply-replacements"
-Issues = "https://github.com/cpp-linter/clang-apply-replacements/issues"
+Source = "https://github.com/cpp-linter/clang-apply-replacements-wheel"
+Issues = "https://github.com/cpp-linter/clang-apply-replacements-wheel/issues"
 
 [dependency-groups]
 build = ["build", "hatch-prebuilt>=0.2,<1"]
