@@ -4,6 +4,11 @@ Run it with the Python of the environment the wheel was installed into:
 
     python tests/smoke_test.py --version 23.1.6
 
+or, for an installation outside an environment such as `uv tool install` or
+`pip install --user`, with the directory the command was installed into:
+
+    python tests/smoke_test.py --version 23.1.6 --bin ~/.local/bin
+
 It checks that `clang-apply-replacements` on PATH is the binary from this
 environment and reports the expected LLVM version, then applies a
 replacements file of the kind `clang-tidy --export-fixes` writes, and checks
@@ -60,9 +65,10 @@ def run(*cmd: str) -> str:
     return result.stdout + result.stderr
 
 
-def check_installed(llvm: str) -> str:
-    """Return the path of the tool, after checking it is this environment's."""
-    scripts = Path(sysconfig.get_path("scripts"))
+def check_installed(llvm: str, bin_dir: str | None) -> str:
+    """Return the path of the tool, after checking it is the one in bin_dir
+    (default: this environment's scripts directory)."""
+    scripts = Path(bin_dir or sysconfig.get_path("scripts"))
     expected = scripts / (f"{TOOL}.exe" if WINDOWS else TOOL)
     found = shutil.which(TOOL, path=str(scripts) + os.pathsep + os.environ["PATH"])
     if (
@@ -96,10 +102,11 @@ def check_apply(tool: str, work: Path) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--version", required=True, help="wheel or LLVM version")
+    parser.add_argument("--bin", help="the directory the command was installed into")
     args = parser.parse_args()
 
     llvm = ".".join(args.version.split(".")[:3])
-    tool = check_installed(llvm)
+    tool = check_installed(llvm, args.bin)
     with tempfile.TemporaryDirectory() as tmp:
         check_apply(tool, Path(tmp))
     return 0
